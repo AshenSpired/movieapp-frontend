@@ -1,0 +1,158 @@
+.main_video {
+  &__block {
+    position: relative; /* Относительное позиционирование для контейнера видео */
+    margin-top: -10px;
+    height: 90vh;
+    width: auto;
+  }
+}
+
+
+
+.video {
+  position: relative;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.video::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video:hover::before {
+  opacity: 1;
+}
+
+.volume_icon {
+  position: absolute;
+  font-size: 25px;
+  color: white; /* Цвет иконки (можете изменить на свой) */
+}
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.fadeInOut {
+  animation: fadeInOut 1s linear;
+}
+
+.video_info {
+  position: absolute; /* Используем относительное позиционирование */
+  bottom: 0;
+  width: 65%;
+  height: auto;
+  background-color: rgba(0, 0, 0, 0.1); /* Пример цвета фона */
+  border-radius: 10px;
+  color: white;
+  object-fit: cover;
+  transition: opacity 0.8s ease;
+  opacity: 0;
+}
+
+.preview_image {
+  display: inline-block;
+  position: absolute; /* Используем абсолютное позиционирование */
+  bottom: 0;
+  height: 470px;
+  left: 0;
+  font-size: 20px;
+  font-weight: bold;
+  padding-top: 20px;
+  width: 900px;
+}
+
+.preview_image__name {
+  padding-top: 10px;
+  padding-left: 50px;
+}
+
+.preview_image__description {
+  font-weight: normal;
+  padding-top: 10px;
+  padding-left: 60px;
+}
+
+.preview_image__image_container {
+  padding-top: 20px;
+  padding-left: 50px;
+  width: 300px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 10px;
+  padding-bottom: 80px;
+  bottom: 0;
+  display: inline-block;
+}
+
+.preview_image img {
+  width: 100%;
+  height: auto;
+  border: 1px solid black;
+}
+
+.video:hover .video_info {
+  opacity: 1;
+}
+
+.info_button, .bookmark_button {
+  display: flex;
+  margin-left: 8px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.8);
+  width: 150px;
+  color: white; /* Цвет текста кнопки */
+  border: none; /* Убираем границу */
+  border-radius: 20px; /* Делаем круглой кнопку */
+  padding: 8px 30px; /* Поля внутри кнопки */
+  cursor: pointer; /* Показываем, что это кликабельный элемент */
+  transition: background-color 0.3s ease; /* Плавный переход цвета */
+  font-weight: bold;
+  align-items: center;
+  height: 60px; /* Увеличение высоты кнопки */
+  line-height: 1; /* Установка высоты текста в кнопке */
+  font-size: 15px;
+}
+
+.bookmark_button {
+  width: 80px;
+
+}
+
+.info_button:hover, .bookmark_button:hover {
+  background-color: darkorange; /* Цвет при наведении */
+  color: black;
+  transform: scale(1.05);
+}
+
+.button_container {
+  position: absolute;
+  padding-top: 100px;
+  display: flex;
+  bottom: 10px; /* Прижимаем к нижнему краю */
+  left: 50px; /* Прижимаем к правому краю */
+}
+
+.bookmark_button svg {
+  margin-right: 8px; /* Пример отступа между иконкой и текстом */
+}
+

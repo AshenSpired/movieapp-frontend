@@ -1,0 +1,172 @@
+/* Стили для блокировки скролла */
+body.modalOpen,
+.modalOverlay{
+  overflow: hidden;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); /* Более тёмный фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: slideIn 0.8s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modalContent {
+  color: white;
+  background-color: black;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  width: 500px;
+  height: 500px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input {
+  color: white;
+  font-weight: bold;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 1px solid #ccc; /* Добавляем подчёркивание для инпутов */
+  transition: border-color 0.3s ease; /* Добавляем плавный переход для подчёркивания */
+}
+
+input:focus {
+  outline: none; /* Убираем стандартный фокус */
+  border-color: darkorange; /* Изменяем цвет подчёркивания при фокусе */
+}
+
+input::placeholder {
+  color: #ccc; /* Цвет плейсхолдера */
+  transition: color 0.3s ease; /* Плавный переход для цвета плейсхолдера */
+}
+
+input:focus::placeholder {
+  color: transparent; /* Плейсхолдер становится прозрачным при фокусе */
+}
+
+button {
+  background-color: orange;
+  color: black;
+  border: none;
+  padding: 12px 16px; /* Увеличиваем внутренний отступ */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.sumbit_button_container {
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.submit_button {
+  background-color: orange;
+  color: black;
+  margin: 10px;
+}
+
+.submit_button:hover {
+  background-color: chocolate;
+  color: black
+}
+
+.inputContainer {
+  position: relative;
+  padding: 5px;
+}
+
+.inputContainer input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  transition: border-color 0.3s ease;
+  background-color: transparent; /* Добавляем прозрачный фон, чтобы подложить плейсхолдер */
+}
+
+.inputContainer input:focus {
+  outline: none;
+  border-color: darkorange;
+}
+
+.inputContainer input:focus + label {
+  top: -12px;
+  font-size: 12px;
+  color: darkorange;
+}
+
+.inputContainer label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 16px;
+  color: #ccc;
+  transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+  pointer-events: none; /* Отключаем взаимодействие с событиями мыши, чтобы не мешать фокусу */
+}
+
+.inputContainer input:not(:placeholder-shown) + label {
+  top: -12px;
+  font-size: 12px;
+  color: darkorange;
+}
+
+.toggleContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 2px solid darkorange;
+  border-radius: 10px;
+  width: 500px;
+}
+
+.toggleButton {
+  padding: 10px 10px;
+  margin: 0 0 0 0;
+  cursor: pointer;
+  width: 50%;
+  border: none;
+  background-color: transparent;
+  color: white;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.toggleButton.active {
+  color: black;
+  background-color: darkorange; /* Цвет активной кнопки */
+  border-radius: 5px;
+}
+

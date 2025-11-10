@@ -1,0 +1,27 @@
+.items {
+  color: white;
+  padding-top: 10px;
+  padding-left: 30px;
+  padding-bottom: 10px;
+  font-weight: bold;
+  font-size: 20px;
+
+}
+
+.item {
+
+}
+
+.item:hover {
+  transform: scale(1.05);
+  color: orange;
+}
+
+.main_block {
+  margin-top: -10px;
+}
+
+.items:hover {
+  transition: opacity 0.8s ease;
+  animation: slideIn 0.8s ease forwards;
+}
